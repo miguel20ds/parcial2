@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Parqueadero</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container d-flex justify-content-center align-items-center" style="height:100vh">
+    <div class="card shadow p-4" style="width: 500px">
+        <h3 class="text-center mb-4">🅿️ Parqueadero</h3>
+
+        <!-- Mensaje de error -->
+        <div th:if="${param.error}" class="alert alert-danger">
+            Correo o contraseña incorrectos.
+        </div>
+
+        <!-- Mensaje de logout -->
+        <div th:if="${param.logout}" class="alert alert-success">
+            Sesión cerrada correctamente.
+        </div>
+
+        <form th:action="@{/login}" method="post">
+            <div class="mb-3">
+                <label class="form-label">Correo electrónico</label>
+                <input type="email" name="username" class="form-control" required autofocus/>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Contraseña</label>
+                <input type="password" name="password" class="form-control" required/>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Ingresar</button>
+        </form>
+        <!-- Usuarios de prueba -->
+        <div class="mt-4">
+            <p class="text-center text-muted mb-2"><small>👤 Usuarios de prueba</small></p>
+            <table class="table table-sm table-bordered text-center">
+                <thead class="table-dark">
+                <tr>
+                    <th>Rol</th>
+                    <th>Correo</th>
+                    <th>Contraseña</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><span class="badge bg-danger">ADMINISTRADOR</span></td>
+                    <td>admin@test.com</td>
+                    <td>1234</td>
+                </tr>
+                <tr>
+                    <td><span class="badge bg-warning text-dark">ACOMODADOR</span></td>
+                    <td>acomodador@test.com</td>
+                    <td>1234</td>
+                </tr>
+                <tr>
+                    <td><span class="badge bg-primary">CLIENTE</span></td>
+                    <td>cliente@test.com</td>
+                    <td>1234</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
